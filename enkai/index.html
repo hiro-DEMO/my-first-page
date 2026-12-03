@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d35">
+<title>宴会仕込みナビ｜仕込み量・発注締切</title>
+<style>
+:root{color-scheme:light;--ink:#20332e;--muted:#718078;--green:#1d5949;--mint:#e9f2ed;--paper:#f6f7f3;--line:#e2e8e2;--orange:#c46a35}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.6}
+header{background:#173d35;color:#fff;padding:28px 20px 34px} .wrap{width:min(960px,100% - 32px);margin:auto}
+.topline{font-size:12px;letter-spacing:.13em;color:#b9d5c8;font-weight:700}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.2;margin:10px 0 8px}.hero p{margin:0;color:#d1e2da;font-size:14px}.stamp{border:1px solid #5c8174;color:#d8e9e1;border-radius:99px;padding:7px 12px;font-size:12px;white-space:nowrap}
+main{padding:24px 0 54px}.layout{display:grid;grid-template-columns: minmax(260px,.85fr) minmax(0,1.4fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #20332e08}.panel h2{font-size:17px;margin:0 0 16px}.field{margin:0 0 17px}.field label{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:14px;margin-bottom:7px}.hint{font-size:12px;color:var(--muted);font-weight:400}input[type=date],select{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:15px}input[type=range]{width:100%;accent-color:var(--green)}.count{font-size:26px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.primary{width:100%;border:0;border-radius:11px;background:var(--green);color:#fff;padding:13px 16px;font:inherit;font-weight:750;cursor:pointer}.primary:hover{background:#144638}.subnote{font-size:11px;color:var(--muted);margin:12px 0 0}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.metric{background:var(--mint);border-radius:13px;padding:13px}.metric small{display:block;color:#587267;font-size:11px;font-weight:700}.metric strong{display:block;font-size:20px;color:var(--green);margin-top:3px}.metric span{font-size:11px;color:#587267}.deadline{background:#fff5eb;border:1px solid #f0ddc9;border-radius:13px;padding:13px 15px;margin-bottom:16px}.deadline strong{display:block;color:#9c4d1e;font-size:16px}.deadline small{color:#805e48}.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 9px}.section-head h3{font-size:15px;margin:0}.tag{font-size:11px;background:#f0f3ef;border-radius:99px;padding:4px 9px;color:#5b6d63}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--muted);font-size:11px;font-weight:650}th:first-child,td:first-child{text-align:left}td strong{color:var(--green)}.ingredient{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#9ab9a6;flex:none}.foot{font-size:11px;color:var(--muted);margin-top:14px}.empty{padding:24px;text-align:center;color:var(--muted)}.actions{display:flex;gap:8px;margin-top:15px}.secondary{flex:1;border:1px solid #cbd8cf;background:#fff;color:var(--green);padding:10px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.toast{min-height:20px;color:var(--green);font-size:12px;margin-top:8px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.stamp{align-self:flex-start}.panel{padding:17px}.summary{gap:8px}.metric strong{font-size:18px}}
+@media print{header{padding:16px}.layout{display:block}.panel{box-shadow:none;margin-bottom:12px}.controls,.actions{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="topline">KITCHEN PLANNING TOOL</div><div class="hero"><div><h1>宴会仕込みナビ</h1><p>人数とコースを選ぶだけ。仕込み量と発注の段取りをすばやく確認。</p></div><div class="stamp">店主・厨房向け</div></div></div></header>
+<main class="wrap">
+<div class="layout">
+<section class="panel controls" aria-labelledby="input-title">
+<h2 id="input-title">予約内容を入力</h2>
+<div class="field"><label for="guests">ご予約人数 <span class="count"><output id="guestOut">20</output> 名</span></label><input id="guests" type="range" min="4" max="100" step="1" value="20"><div class="range-labels"><span>4名</span><span>100名</span></div></div>
+<div class="field"><label for="course">コース</label><select id="course"><option value="standard">宴会定番コース</option><option value="seafood">海鮮コース</option><option value="grill">焼肉コース</option></select></div>
+<div class="field"><label for="eventDate">宴会開催日</label><input id="eventDate" type="date"></div>
+<div class="field"><label for="buffer">予備の仕込み <span id="bufferOut">5%</span></label><input id="buffer" type="range" min="0" max="20" step="1" value="5"><div class="range-labels"><span>0%</span><span>20%</span></div></div>
+<button class="primary" id="recalc" type="button">仕込み量を更新する</button>
+<p class="subnote">数量は一般的な一人前の目安に予備率を加えた概算です。店舗レシピに合わせて調整してください。</p>
+</section>
+<section class="panel" aria-live="polite">
+<h2>今回の仕込み・発注メモ</h2>
+<div class="summary"><div class="metric"><small>予約人数</small><strong id="sumGuests">20名</strong><span id="sumCourse">宴会定番コース</span></div><div class="metric"><small>仕込み基準</small><strong id="sumServings">21人前</strong><span>予備分を含む</span></div></div>
+<div class="deadline"><small>卸への発注締め切り目安</small><strong id="deadline">—</strong><small id="deadlineNote">開催日の2日前・15:00までを目安に設定</small></div>
+<div class="section-head"><h3>食材ごとの仕込み量</h3><span class="tag">予備込み</span></div>
+<div class="table-wrap"><table><thead><tr><th>食材</th><th>1人前</th><th>必要量</th><th>発注単位の目安</th></tr></thead><tbody id="ingredients"></tbody></table></div>
+<div class="foot">※ 発注締切は「開催2日前の15:00」という仮ルールです。実際の締切は各卸業者の休業日・配送曜日・締切時刻を必ず確認してください。食材量は標準的な目安であり、保証値ではありません。</div>
+<div class="actions"><button class="secondary" id="copy" type="button">内容をコピー</button><button class="secondary" id="print" type="button">印刷する</button></div><div class="toast" id="toast" role="status"></div>
+</section>
+</div>
+</main>
+<script>
+const courses={
+ standard:{name:"宴会定番コース",items:[["鶏もも肉","120","g",500],["豚肉","80","g",500],["季節野菜","150","g",1000],["米（生米）","90","g",2000],["豆腐","50","g",300],["デザート","1","個",12]]},
+ seafood:{name:"海鮮コース",items:[["刺身用鮮魚","130","g",500],["えび","2","尾",20],["白身魚","80","g",500],["季節野菜","140","g",1000],["米（生米）","90","g",2000],["デザート","1","個",12]]},
+ grill:{name:"焼肉コース",items:[["牛肉","150","g",500],["豚肉","80","g",500],["鶏もも肉","60","g",500],["焼き野菜","160","g",1000],["米（生米）","100","g",2000],["たれ","35","ml",1000]]}
+};
+const $=id=>document.getElementById(id);
+const today=new Date();today.setDate(today.getDate()+7);$("eventDate").value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+const fmt=n=>new Intl.NumberFormat("ja-JP").format(n);
+function calculate(){
+ const guests=Number($("guests").value),buffer=Number($("buffer").value),servings=Math.ceil(guests*(1+buffer/100)),course=courses[$("course").value];
+ $("guestOut").textContent=guests;$("bufferOut").textContent=buffer+"%";
+ $("sumGuests").textContent=guests+"名";$("sumCourse").textContent=course.name;$("sumServings").textContent=servings+"人前";
+ $("ingredients").innerHTML=course.items.map(([name,amount,unit,pack])=>{
+  const total=Number(amount)*servings,rounded=Math.ceil(total/pack)*pack;
+  const display=n=>fmt(Number.isInteger(n)?n:Number(n.toFixed(1)));
+  return '<tr><td><span class="ingredient"><i class="dot"></i>'+name+'</span></td><td>'+amount+unit+'</td><td><strong>'+display(total)+unit+'</strong></td><td>'+display(rounded)+unit+'</td></tr>';
+ }).join("");
+ const date=$("eventDate").value;
+ if(!date){$("deadline").textContent="開催日を選択してください";$("deadlineNote").textContent="";return}
+ const d=new Date(date+"T12:00:00");d.setDate(d.getDate()-2);
+ const dateText=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(d);
+ $("deadline").textContent=dateText+" 15:00";
+ $("deadlineNote").textContent="開催日の2日前を仮の発注締切として表示しています";
+}
+["guests","course","eventDate","buffer"].forEach(id=>$(id).addEventListener("input",calculate));
+$("recalc").addEventListener("click",()=>{calculate();$("toast").textContent="仕込み量を更新しました。"});
+$("print").addEventListener("click",()=>window.print());
+$("copy").addEventListener("click",async()=>{
+ const rows=[...$("ingredients").querySelectorAll("tr")].map(tr=>[...tr.children].map(td=>td.innerText).join("\t")).join("\n");
+ const text=["宴会仕込みメモ",$("sumCourse").textContent,$("sumGuests").textContent,"仕込み基準："+$("sumServings").textContent,"発注締切："+$("deadline").textContent,"食材\t1人前\t必要量\t発注単位目安",rows].join("\n");
+ try{await navigator.clipboard.writeText(text);$("toast").textContent="仕込みメモをコピーしました。"}catch(e){$("toast").textContent="コピーできませんでした。ブラウザの権限をご確認ください。"}
+});
+calculate();
+</script>
+</body>
+</html>
